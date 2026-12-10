@@ -184,9 +184,13 @@ async function confere(chave, assinatura, ...partes) {
 }
 
 // Devolve o nome cadastrado se a resposta vier de um aparelho autorizado; senão, null.
+let listaRecente;   // { quando, lista: promessa }
 async function conferir(resposta, desafio, salaId) {
   if (typeof resposta?.chave !== 'string' || resposta.chave.length > 200) return null;
-  const registro = (await autorizados()).find(a => a.chave === resposta.chave);   // lista lida na hora: vale quem foi incluído há pouco
+  // Lista reaproveitada por 5 s: quem tem o link não consegue, respondendo sem parar, forçar uma leitura por resposta.
+  if (!listaRecente || Date.now() - listaRecente.quando > 5000)
+    listaRecente = { quando: Date.now(), lista: autorizados().catch(e => { listaRecente = null; throw e; }) };
+  const registro = (await listaRecente.lista).find(a => a.chave === resposta.chave);   // vale quem foi incluído há poucos segundos
   if (!registro) return null;
   return await confere(resposta.chave, resposta.assinatura, desafio, salaId) ? registro.nome.slice(0, 30) : null;
 }
