@@ -56,8 +56,8 @@ O link **Testar minha rede** diz se a internet daquele aparelho aceita conexão 
 Com o compartilhamento ligado, aparece uma barra embaixo do filme (é a primeira imagem desta página):
 
 - **Copiar link** copia o endereço da sala para mandar aos amigos. O link muda a cada sessão.
-- **Um selo por amigo** mostra quem está assistindo. Verde quer dizer que está indo bem; amarelo, que a rede ou o computador está no limite. Parando o mouse sobre o selo aparecem os números, por exemplo: `1080p · 30 fps · 6 Mbps — boa`.
-- **Qualidade** escolhe quanto de internet usar: Econômica (3 Mbps), Boa (6 Mbps) ou Máxima (10 Mbps).
+- **Um selo por amigo** mostra quem está assistindo. Verde quer dizer que está indo bem; amarelo, que a rede ou o computador está no limite. Parando o mouse sobre o selo aparecem os números, por exemplo: `1080p · 30 fps · 10 Mbps — boa`.
+- **Qualidade** escolhe quanto de internet usar por amigo: Econômica (4 Mbps), Boa (10 Mbps) ou Máxima (20 Mbps). Cada amigo recebe um envio próprio, então 3 amigos na Boa pedem cerca de 30 Mbps de envio. A taxa sobe aos poucos: leva uns 15 segundos para chegar ao máximo.
 - **Avançado** troca a forma de compactar o vídeo: VP9 (mais leve para o computador) ou AV1 (imagem melhor, exige mais do computador).
 - **Parar** encerra a sessão para todo mundo.
 
